@@ -391,6 +391,17 @@
   .memo a:hover{border-bottom-color:rgba(47,90,168,.6)}
 
   /* ---------- property box (매물관리 함) ---------- */
+  .prop-filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .prop-chip{
+    display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;color:#4a5875;
+    font:inherit;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;cursor:pointer;
+    transition:background .16s ease,color .16s ease,border-color .16s ease;
+  }
+  .prop-chip b{font-size:10.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .prop-chip:hover{background:#f5f8fb}
+  .prop-chip.is-on{background:#22324c;border-color:#22324c;color:#fff}
+  .prop-chip.is-on b{color:#c9dbff}
+  .prop-chip:focus-visible{outline:2px solid #22324c;outline-offset:2px}
   .prop-groups{display:block}
   .props{display:grid;gap:10px;grid-template-columns:1fr}
   @media (min-width:820px){ .props{grid-template-columns:1fr 1fr} }
@@ -398,6 +409,13 @@
   .prop-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
   .prop-group-head h4{margin:0;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2)}
   .prop-group-head span{font-size:11px;font-weight:700;color:var(--muted)}
+  .prop-district-head{padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .prop-district-head h4{font-size:13.5px;font-weight:900;color:var(--ink)}
+  .prop-district-head span{background:var(--gray-soft);border-radius:999px;padding:3px 9px}
+  .prop-empty{
+    border:1px dashed var(--line);border-radius:15px;padding:16px 14px;background:#fafbfd;
+    font-size:12px;font-weight:600;color:var(--muted);line-height:1.55;text-align:center;
+  }
   .prop{border:1px solid var(--line);border-radius:17px;padding:13px;background:#fbfcfe}
   .prop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
   .prop-name{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -422,6 +440,7 @@
   .plist li.plist-head{padding:13px 2px 6px;border-bottom:0}
   .plist li.plist-head b{font-size:11.5px;font-weight:800;color:var(--ink-2)}
   .plist li.plist-head span{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:auto}
+  .plist li.plist-empty{justify-content:center;margin:2px 0 6px;padding:10px 2px;border-bottom:0;border-radius:10px;background:#fafbfd;font-size:11.5px;font-weight:700;color:var(--muted)}
   .plist .u{flex:0 0 auto;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
   .plist .n{flex:1;min-width:0;font-weight:600;color:#3b4a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .plist .p{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#2f5aa8;font-variant-numeric:tabular-nums}
@@ -473,6 +492,14 @@
   .sheet-list li::before{
     content:"";position:absolute;left:2px;top:16px;width:5px;height:5px;border-radius:50%;background:#bcd0c7;
   }
+  .sheet-list li.sheet-div{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 6px 0;
+    border-top:0;font-size:11.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.01em;
+  }
+  .sheet-list li.sheet-div::before{display:none}
+  .sheet-list li.sheet-div b{font-size:10.5px;font-weight:800;color:var(--muted);background:var(--gray-soft);border-radius:999px;padding:2px 8px}
+  .sheet-list li.sheet-empty{padding-left:16px;font-size:12px;font-weight:600;color:var(--muted)}
+  .sheet-list li.sheet-empty::before{background:#dfe5ee}
   .sheet-note{
     margin:14px 0 0;padding:11px 12px;border-radius:12px;background:#f7f9fc;
     font-size:11.5px;color:#5c6a84;font-weight:600;line-height:1.6;
@@ -583,7 +610,7 @@
               </button></li>
               <li><button class="row" type="button" data-part="listing">
                 <span class="ic mint">체</span>
-                <span class="txt"><b>매물체크</b><span id="rowListingSub">매물관리 함 13건 · 봉산풍경채매물체크 진행 중</span></span>
+                <span class="txt"><b>매물체크</b><span id="rowListingSub">매물관리 함 13건 · 5개 구역 · 봉산풍경채매물체크 진행 중</span></span>
                 <span class="st go">진행 중</span>
               </button></li>
               <li><button class="row" type="button" data-part="schedule">
@@ -713,10 +740,11 @@
         </div>
       </div>
 
-      <div class="section-title"><h3>매물관리 함</h3><span id="propertyCount">13건 · 5개 묶음</span></div>
+      <div class="section-title"><h3>매물관리 함</h3><span id="propertyCount">13건 · 5개 구역</span></div>
       <div class="card">
+        <div class="prop-filter" id="propertyFilter" role="group" aria-label="작업실 · 구역 선택"></div>
         <div class="prop-groups" id="propertyList"></div>
-        <div class="prop-foot" id="propertyFoot">금액 단위는 만원이에요. 공개 페이지에는 연락처 가운데 4자리만 남기고 가려서 표시합니다.</div>
+        <div class="prop-foot" id="propertyFoot">금액 단위는 만원이에요. 광주 5개 구역(광산구·동구·서구·남구·북구)으로 나눠 두었고, 공개 페이지에는 연락처 가운데 4자리만 남기고 가려서 표시합니다.</div>
       </div>
     </section>
 
@@ -729,8 +757,9 @@
         <div class="kpi"><em>아침 브리핑</em><b>09:10<small>매일</small></b></div>
       </div>
 
-      <div class="section-title"><h3>매물관리 함</h3><span id="statusPropertyCount">13건 · 5개 묶음</span></div>
+      <div class="section-title"><h3>매물관리 함</h3><span id="statusPropertyCount">13건 · 5개 구역</span></div>
       <div class="card">
+        <div class="prop-filter" id="statusPropertyFilter" role="group" aria-label="현황 · 구역 선택"></div>
         <ul class="plist" id="statusPropertyList"></ul>
         <div class="next-line" style="margin-top:12px">금액 단위는 만원 · 연락처는 가운데 4자리를 가려 두었습니다.</div>
       </div>
@@ -971,20 +1000,23 @@ https://open.kakao.com/o/pIGNVlYi</p>
      - 이 페이지는 공개 GitHub Pages 라서 전화번호 가운데 4자리를 가림
      - 금액 단위: 만원
      --------------------------------------------------------- */
+  /* 구역은 광주 5개 구(광산구·동구·서구·남구·북구)로 나눠요 */
+  var DISTRICTS = ["광산구", "동구", "서구", "남구", "북구"];
+
   var PROPERTIES = [
-    { group: "농성광신", name: "농성광신", unit: "102동 201호", deal: "전세", review: "월세·마피 검토", terms: "", extra: "", status: "", phone: "010-****-0028", reporter: "장모세 과장", date: "2026-12-03" },
-    { group: "농성광신", name: "농성광신", unit: "102동 1403호", deal: "전세", review: "월세·마피 검토", terms: "", extra: "", status: "", phone: "010-****-6984", reporter: "장모세 과장", date: "2026-12-03" },
-    { group: "농성광신", name: "농성광신", unit: "101동 803호", deal: "전세", review: "월세·마피 검토", terms: "마피 5,000", extra: "", status: "", phone: "", reporter: "장모세 과장", date: "2026-12-03" },
-    { group: "모아미래도레이크 오피스텔", name: "모아미래도레이크 오피스텔", unit: "1629호", deal: "월세", review: "", terms: "보증금 500 / 월세 55", extra: "", status: "", phone: "", reporter: "유하진님", date: "2026-12-03" },
-    { group: "모아미래도레이크 오피스텔", name: "모아미래도레이크 오피스텔", unit: "2222호", deal: "월세", review: "", terms: "보증금 500 / 월세 60", extra: "", status: "", phone: "", reporter: "유하진님", date: "2026-12-03" },
-    { group: "모아미래도레이크 오피스텔", name: "모아미래도레이크 오피스텔", unit: "1833호", deal: "월세", review: "", terms: "보증금 1,000 / 월세 100", extra: "", status: "", phone: "", reporter: "유하진님", date: "2026-12-03" },
-    { group: "공가세대 · 북구", name: "연제광명", unit: "201-518", deal: "월세", review: "", terms: "보증금 1,000 / 월세 50", extra: "샷시X 1.1억 · 샷시O 1.25억 매매", status: "즉시 입주 가능", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
-    { group: "공가세대 · 북구", name: "연제광명", unit: "201-918", deal: "월세", review: "", terms: "보증금 2,000 / 월세 60", extra: "올리모델링 예정", status: "", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
-    { group: "공가세대 · 북구", name: "연제광명", unit: "201-1717", deal: "월세", review: "", terms: "보증금 2,000 / 월세 60", extra: "문짝 교체 예정", status: "", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
-    { group: "공가세대 · 북구", name: "연제광명", unit: "201-1803", deal: "월세", review: "", terms: "보증금 2,000 / 월세 60", extra: "도배 예정 · 1.15억 매매", status: "즉시 입주 가능", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
-    { group: "공가세대 · 남구", name: "주월극동1차", unit: "101-1302", deal: "월세", review: "", terms: "보증금 10,000 / 월세 500", extra: "올리모델링 예정", status: "", pyeong: 18, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
-    { group: "공가세대 · 남구", name: "주월극동2차", unit: "201-102", deal: "월세", review: "", terms: "보증금 10,000 / 월세 400", extra: "올리모델링 완료", status: "즉시 입주 가능", pyeong: 16, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
-    { group: "공가세대 · 서구", name: "금호대주", unit: "106-2107", deal: "월세", review: "", terms: "보증금 2,000 / 월세 70", extra: "올리모델링 예정", status: "", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" }
+    { district: "서구", group: "농성광신", name: "농성광신", unit: "102동 201호", deal: "전세", review: "월세·마피 검토", terms: "", extra: "", status: "", phone: "010-****-0028", reporter: "장모세 과장", date: "2026-12-03" },
+    { district: "서구", group: "농성광신", name: "농성광신", unit: "102동 1403호", deal: "전세", review: "월세·마피 검토", terms: "", extra: "", status: "", phone: "010-****-6984", reporter: "장모세 과장", date: "2026-12-03" },
+    { district: "서구", group: "농성광신", name: "농성광신", unit: "101동 803호", deal: "전세", review: "월세·마피 검토", terms: "마피 5,000", extra: "", status: "", phone: "", reporter: "장모세 과장", date: "2026-12-03" },
+    { district: "서구", group: "모아미래도레이크 오피스텔", name: "모아미래도레이크 오피스텔", unit: "1629호", deal: "월세", review: "", terms: "보증금 500 / 월세 55", extra: "", status: "", phone: "", reporter: "유하진님", date: "2026-12-03" },
+    { district: "서구", group: "모아미래도레이크 오피스텔", name: "모아미래도레이크 오피스텔", unit: "2222호", deal: "월세", review: "", terms: "보증금 500 / 월세 60", extra: "", status: "", phone: "", reporter: "유하진님", date: "2026-12-03" },
+    { district: "서구", group: "모아미래도레이크 오피스텔", name: "모아미래도레이크 오피스텔", unit: "1833호", deal: "월세", review: "", terms: "보증금 1,000 / 월세 100", extra: "", status: "", phone: "", reporter: "유하진님", date: "2026-12-03" },
+    { district: "서구", group: "공가세대 · 서구", name: "금호대주", unit: "106-2107", deal: "월세", review: "", terms: "보증금 2,000 / 월세 70", extra: "올리모델링 예정", status: "", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
+    { district: "남구", group: "공가세대 · 남구", name: "주월극동1차", unit: "101-1302", deal: "월세", review: "", terms: "보증금 10,000 / 월세 500", extra: "올리모델링 예정", status: "", pyeong: 18, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
+    { district: "남구", group: "공가세대 · 남구", name: "주월극동2차", unit: "201-102", deal: "월세", review: "", terms: "보증금 10,000 / 월세 400", extra: "올리모델링 완료", status: "즉시 입주 가능", pyeong: 16, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
+    { district: "북구", group: "공가세대 · 북구", name: "연제광명", unit: "201-518", deal: "월세", review: "", terms: "보증금 1,000 / 월세 50", extra: "샷시X 1.1억 · 샷시O 1.25억 매매", status: "즉시 입주 가능", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
+    { district: "북구", group: "공가세대 · 북구", name: "연제광명", unit: "201-918", deal: "월세", review: "", terms: "보증금 2,000 / 월세 60", extra: "올리모델링 예정", status: "", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
+    { district: "북구", group: "공가세대 · 북구", name: "연제광명", unit: "201-1717", deal: "월세", review: "", terms: "보증금 2,000 / 월세 60", extra: "문짝 교체 예정", status: "", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" },
+    { district: "북구", group: "공가세대 · 북구", name: "연제광명", unit: "201-1803", deal: "월세", review: "", terms: "보증금 2,000 / 월세 60", extra: "도배 예정 · 1.15억 매매", status: "즉시 입주 가능", pyeong: 24, phone: "", reporter: "공가세대 임대조건 조정표", date: "2026-12-03" }
   ];
 
   var BALANCES = [
@@ -1207,14 +1239,22 @@ https://open.kakao.com/o/pIGNVlYi</p>
       : '<li>등록된 다음 일정이 없어요</li>');
   }
 
-  /* ---------- 매물관리 함 ---------- */
-  function propertyGroups(){
-    var order = [], map = {};
+  /* ---------- 매물관리 함 (광산구·동구·서구·남구·북구 구역별) ---------- */
+  var propFilter = "전체";
+
+  function districtOf(p){
+    return DISTRICTS.indexOf(p.district) >= 0 ? p.district : "기타";
+  }
+
+  function districtBuckets(){
+    var out = DISTRICTS.map(function(d){ return { name: d, items: [] }; });
     PROPERTIES.forEach(function(p){
-      if(!map[p.group]){ map[p.group] = { name: p.group, items: [] }; order.push(map[p.group]); }
-      map[p.group].items.push(p);
+      var d = districtOf(p), bucket = null;
+      for(var i = 0; i < out.length; i++){ if(out[i].name === d){ bucket = out[i]; break; } }
+      if(!bucket){ bucket = { name: "기타", items: [] }; out.push(bucket); }
+      bucket.items.push(p);
     });
-    return order;
+    return out;
   }
 
   function propKit(p){
@@ -1230,45 +1270,66 @@ https://open.kakao.com/o/pIGNVlYi</p>
     return s;
   }
 
-  function renderProperties(){
-    var groups = propertyGroups();
-    setText("propertyCount", PROPERTIES.length + "건 · " + groups.length + "개 묶음");
-    setText("statusPropertyCount", PROPERTIES.length + "건 · " + groups.length + "개 묶음");
+  function propChips(){
+    function chip(name, n){
+      var on = propFilter === name;
+      return '<button type="button" class="prop-chip' + (on ? " is-on" : "") + '" data-district="' + escapeHTML(name) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        escapeHTML(name) + '<b>' + n + '</b></button>';
+    }
+    return chip("전체", PROPERTIES.length) + districtBuckets().map(function(b){ return chip(b.name, b.items.length); }).join("");
+  }
 
-    setHTML("propertyList", groups.map(function(g){
+  function propCard(p){
+    var flags = (p.status || p.pyeong)
+      ? '<div class="prop-flags">' +
+          (p.status ? '<span class="prop-flag' + (p.status.indexOf("즉시") === 0 ? " move" : "") + '">' + escapeHTML(p.status) + '</span>' : '') +
+          (p.pyeong ? '<span class="prop-flag">' + p.pyeong + '평</span>' : '') +
+        '</div>'
+      : '';
+    return '<div class="prop">' +
+      '<div class="prop-top">' +
+        '<div class="prop-name"><b>' + escapeHTML(p.name) + '</b>' +
+          '<span class="prop-kinds"><span class="prop-kind">' + escapeHTML(p.deal) + '</span>' +
+          (p.review ? '<span class="prop-review">' + escapeHTML(p.review) + '</span>' : '') +
+          '</span></div>' +
+        (p.unit ? '<span class="prop-unit">' + escapeHTML(p.unit) + '</span>' : '') +
+      '</div>' +
+      (p.terms ? '<p class="prop-terms">' + escapeHTML(p.terms) + '</p>' : '') +
+      (p.extra ? '<p class="prop-extra">' + escapeHTML(p.extra) + '</p>' : '') +
+      flags +
+      (p.phone ? '<p class="prop-phone">☎ ' + escapeHTML(p.phone) + '</p>' : '') +
+      '<div class="prop-meta"><span>' + escapeHTML(p.reporter) + '</span><span>' + fmtShort(p.date) + ' 접수</span></div>' +
+    '</div>';
+  }
+
+  function renderProperties(){
+    var len = PROPERTIES.length;
+    var summary = len + "건 · " + DISTRICTS.length + "개 구역";
+    setText("propertyCount", summary);
+    setText("statusPropertyCount", summary);
+    setHTML("propertyFilter", propChips());
+    setHTML("statusPropertyFilter", propChips());
+
+    var shown = districtBuckets().filter(function(b){ return propFilter === "전체" || b.name === propFilter; });
+
+    setHTML("propertyList", shown.map(function(b){
       return '<div class="prop-group">' +
-        '<div class="prop-group-head"><h4>' + escapeHTML(g.name) + '</h4><span>' + g.items.length + '건</span></div>' +
-        '<div class="props">' + g.items.map(function(p){
-          var flags = (p.status || p.pyeong)
-            ? '<div class="prop-flags">' +
-                (p.status ? '<span class="prop-flag' + (p.status.indexOf("즉시") === 0 ? " move" : "") + '">' + escapeHTML(p.status) + '</span>' : '') +
-                (p.pyeong ? '<span class="prop-flag">' + p.pyeong + '평</span>' : '') +
-              '</div>'
-            : '';
-          return '<div class="prop">' +
-            '<div class="prop-top">' +
-              '<div class="prop-name"><b>' + escapeHTML(p.name) + '</b>' +
-                '<span class="prop-kinds"><span class="prop-kind">' + escapeHTML(p.deal) + '</span>' +
-                (p.review ? '<span class="prop-review">' + escapeHTML(p.review) + '</span>' : '') +
-                '</span></div>' +
-              (p.unit ? '<span class="prop-unit">' + escapeHTML(p.unit) + '</span>' : '') +
-            '</div>' +
-            (p.terms ? '<p class="prop-terms">' + escapeHTML(p.terms) + '</p>' : '') +
-            (p.extra ? '<p class="prop-extra">' + escapeHTML(p.extra) + '</p>' : '') +
-            flags +
-            (p.phone ? '<p class="prop-phone">☎ ' + escapeHTML(p.phone) + '</p>' : '') +
-            '<div class="prop-meta"><span>' + escapeHTML(p.reporter) + '</span><span>' + fmtShort(p.date) + ' 접수</span></div>' +
-          '</div>';
-        }).join("") + '</div></div>';
+        '<div class="prop-group-head prop-district-head"><h4>' + escapeHTML(b.name) + '</h4><span>' + b.items.length + '건</span></div>' +
+        (b.items.length
+          ? '<div class="props">' + b.items.map(propCard).join("") + '</div>'
+          : '<div class="prop-empty">' + escapeHTML(b.name) + '에 등록된 매물이 없어요. 새 매물이 들어오면 여기에 표시돼요.</div>') +
+        '</div>';
     }).join(""));
 
-    setHTML("statusPropertyList", groups.map(function(g){
-      return '<li class="plist-head"><b>' + escapeHTML(g.name) + '</b><span>' + g.items.length + '건</span></li>' +
-        g.items.map(function(p){
-          return '<li><span class="u">' + escapeHTML(p.unit) + '</span>' +
-            '<span class="n">' + escapeHTML(p.name + " · " + propKit(p) + (p.terms ? " · " + p.terms : "")) + '</span>' +
-            '<span class="p">' + escapeHTML(p.phone || "—") + '</span></li>';
-        }).join("");
+    setHTML("statusPropertyList", shown.map(function(b){
+      return '<li class="plist-head"><b>' + escapeHTML(b.name) + '</b><span>' + b.items.length + '건</span></li>' +
+        (b.items.length
+          ? b.items.map(function(p){
+              return '<li><span class="u">' + escapeHTML(p.unit) + '</span>' +
+                '<span class="n">' + escapeHTML(p.name + " · " + propKit(p) + (p.terms ? " · " + p.terms : "")) + '</span>' +
+                '<span class="p">' + escapeHTML(p.phone || "—") + '</span></li>';
+            }).join("")
+          : '<li class="plist-empty">등록된 매물이 없어요</li>');
     }).join(""));
   }
 
@@ -1328,7 +1389,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
     } else {
       setText("rowScheduleSub", "예정된 일정 없어요");
     }
-    setText("rowListingSub", "매물관리 함 " + PROPERTIES.length + "건 · 봉산풍경채매물체크 진행 중");
+    setText("rowListingSub", "매물관리 함 " + PROPERTIES.length + "건 · " + DISTRICTS.length + "개 구역 · 봉산풍경채매물체크 진행 중");
   }
 
   /* ---------- 파트 상세(바텀시트) ---------- */
@@ -1389,10 +1450,13 @@ https://open.kakao.com/o/pIGNVlYi</p>
       listing: {
         kicker: "매물체크",
         title: "매물관리 함",
-        sub: "매물 " + PROPERTIES.length + "건 · 할일과 메모 " + TODOS.length + "건 중 " + doneTodos + "건 완료",
+        sub: "매물 " + PROPERTIES.length + "건 · " + DISTRICTS.length + "개 구역 · 할일과 메모 " + TODOS.length + "건 중 " + doneTodos + "건 완료",
         tone: openTodos ? "go" : "on",
         status: openTodos ? "진행 중" : "완료",
-        items: PROPERTIES.map(propLine).concat(TODOS.map(function(t){ return t.name + " — " + (t.done ? "완료" : "진행 중"); })),
+        sections: districtBuckets().map(function(b){
+          return { name: b.name, count: b.items.length, items: b.items.map(function(p){ return propLine(p); }) };
+        }),
+        items: TODOS.map(function(t){ return t.name + " — " + (t.done ? "완료" : "진행 중"); }),
         note: "금액 단위는 만원이에요. 연락처는 가운데 4자리를 가려 두었고, 전체 연락처는 내부 장부에 보관합니다."
       },
       promo: {
@@ -1453,7 +1517,16 @@ https://open.kakao.com/o/pIGNVlYi</p>
   function openPart(id){
     var p = PARTS[id];
     if(!p || !sheet) return;
-    var lis = p.items.map(function(it){ return "<li>" + escapeHTML(it) + "</li>"; }).join("");
+    var lis = "";
+    if(p.sections){
+      lis += p.sections.map(function(s){
+        return '<li class="sheet-div">' + escapeHTML(s.name) + '<b>' + s.count + '건</b></li>' +
+          (s.items.length
+            ? s.items.map(function(it){ return "<li>" + escapeHTML(it) + "</li>"; }).join("")
+            : '<li class="sheet-empty">등록된 매물이 없어요</li>');
+      }).join("");
+    }
+    lis += (p.items || []).map(function(it){ return "<li>" + escapeHTML(it) + "</li>"; }).join("");
     sheetBody.innerHTML =
       '<span class="badge">' + escapeHTML(p.kicker) + "</span>" +
       '<h3 id="sheetTitle">' + escapeHTML(p.title) + "</h3>" +
@@ -1544,6 +1617,21 @@ https://open.kakao.com/o/pIGNVlYi</p>
   });
   /* ---------- 첫 렌더 ---------- */
   renderAll();
+
+  /* ---------- 구역 칩 (작업실·현황 매물관리 함) ---------- */
+  ["propertyFilter", "statusPropertyFilter"].forEach(function(id){
+    var box = document.getElementById(id);
+    if(!box || !box.addEventListener) return;
+    box.addEventListener("click", function(e){
+      var t = e.target;
+      while(t && t !== box && !(t.getAttribute && t.getAttribute("data-district"))) t = t.parentNode;
+      if(!t || t === box) return;
+      var next = t.getAttribute("data-district");
+      if(!next || next === propFilter) return;
+      propFilter = next;
+      renderProperties();
+    });
+  });
 
   /* ---------- 날짜가 바뀌면 새로 계산 ---------- */
   var renderedDay = TODAY_KEY;
