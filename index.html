@@ -391,6 +391,7 @@
   .memo a:hover{border-bottom-color:rgba(47,90,168,.6)}
 
   /* ---------- property box (매물관리 함) ---------- */
+  .prop-groups{display:block}
   .props{display:grid;gap:10px;grid-template-columns:1fr}
   @media (min-width:820px){ .props{grid-template-columns:1fr 1fr} }
   .prop-group + .prop-group{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
@@ -714,7 +715,7 @@
 
       <div class="section-title"><h3>매물관리 함</h3><span id="propertyCount">13건 · 5개 묶음</span></div>
       <div class="card">
-        <div class="props" id="propertyList"></div>
+        <div class="prop-groups" id="propertyList"></div>
         <div class="prop-foot" id="propertyFoot">금액 단위는 만원이에요. 공개 페이지에는 연락처 가운데 4자리만 남기고 가려서 표시합니다.</div>
       </div>
     </section>
