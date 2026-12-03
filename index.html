@@ -1224,7 +1224,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
   function propLine(p){
     var s = p.name + " " + p.unit + " — " + p.deal;
     if(p.review) s += "(" + p.review + ")";
-    if(p.terms) s += " " + p.terms;
+    if(p.terms) s += " · " + p.terms;
     if(p.status) s += " · " + p.status;
     if(p.phone) s += " · " + p.phone;
     return s;
@@ -1393,7 +1393,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
         tone: openTodos ? "go" : "on",
         status: openTodos ? "진행 중" : "완료",
         items: PROPERTIES.map(propLine).concat(TODOS.map(function(t){ return t.name + " — " + (t.done ? "완료" : "진행 중"); })),
-        note: "금액 단위는 만원이에요. 연락처는 가운데 4자리를 가려 두었고, 전체 연락처는 내부 장부(data/properties.json)에 보관합니다."
+        note: "금액 단위는 만원이에요. 연락처는 가운데 4자리를 가려 두었고, 전체 연락처는 내부 장부에 보관합니다."
       },
       promo: {
         kicker: "홍보 · 오픈채팅",
