@@ -700,17 +700,19 @@
         <div class="card desk">
           <div class="desk-top">
             <div class="desk-av mint">체</div>
-            <div class="desk-name"><b>매물체크 데스크</b><span id="deskTodoCount">할일과 메모 · 4건</span></div>
+            <div class="desk-name"><b>매물체크 데스크</b><span id="deskTodoCount">할일과 메모 · 6건</span></div>
             <span class="tag amber" style="margin-left:auto">진행 중</span>
           </div>
           <ul id="deskTodoList">
+            <li class="now">김태연님 전화하기 — 진행 중 · 12/04(금)</li>
+            <li class="now">김태연님 지인 84보신분 전화하기 — 진행 중 · 12/04(금)</li>
             <li class="now">봉산풍경채매물체크 — 진행 중</li>
             <li class="ok">수등리안계약서우편 — 완료</li>
             <li class="ok">월계동 대우 계약서 — 완료</li>
             <li class="ok">쌍촌동 엘리체계약서 — 완료</li>
           </ul>
-          <div class="bar-row" style="margin-top:12px"><span>완료율</span><span id="deskTodoPct">3 / 4</span></div>
-          <div class="bar" id="deskTodoBarWrap" role="img" aria-label="할일 4건 중 3건 완료"><i id="deskTodoBar" style="width:75%"></i></div>
+          <div class="bar-row" style="margin-top:12px"><span>완료율</span><span id="deskTodoPct">3 / 6</span></div>
+          <div class="bar" id="deskTodoBarWrap" role="img" aria-label="할일 6건 중 3건 완료"><i id="deskTodoBar" style="width:50%"></i></div>
         </div>
 
         <div class="card desk">
@@ -756,7 +758,7 @@
     <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" hidden>
       <div class="kpis">
         <div class="kpi"><em id="kpiMonthLabel">12월 일정</em><b id="kpiMonth">13<small>건</small></b></div>
-        <div class="kpi"><em>할일 완료</em><b id="kpiTodo">3<small>/ 4건</small></b></div>
+        <div class="kpi"><em>할일 완료</em><b id="kpiTodo">3<small>/ 6건</small></b></div>
         <div class="kpi"><em>다가오는 일정</em><b id="kpiUpcoming">7<small>건</small></b></div>
         <div class="kpi"><em>아침 브리핑</em><b>09:10<small>매일</small></b></div>
       </div>
@@ -803,6 +805,12 @@
 
       <div class="section-title"><h3>할일 진행률</h3><span>조르테 할일과 메모</span></div>
       <div class="card" id="todoProgress">
+        <div class="bar-row"><span>김태연님 전화하기</span><span>진행 중</span></div>
+        <div class="bar" role="img" aria-label="진행 중"><i style="width:20%"></i></div>
+        <div style="height:14px"></div>
+        <div class="bar-row"><span>김태연님 지인 84보신분 전화하기</span><span>진행 중</span></div>
+        <div class="bar" role="img" aria-label="진행 중"><i style="width:20%"></i></div>
+        <div style="height:14px"></div>
         <div class="bar-row"><span>봉산풍경채매물체크</span><span>진행 중</span></div>
         <div class="bar" role="img" aria-label="진행 중"><i style="width:35%"></i></div>
         <div style="height:14px"></div>
@@ -878,7 +886,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
             <span class="tag gray">3건 완료</span>
           </div>
           <div class="quote">수등리안계약서우편 · 월계동 대우 계약서 · 쌍촌동 엘리체계약서 완료
-남은 건 봉산풍경채매물체크 하나예요.</div>
+오늘은 김태연님 전화 두 건과 봉산풍경채매물체크를 챙겨요.</div>
         </div>
       </div>
 
@@ -951,7 +959,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
 
   /* =========================================================
      일정 데이터 · 날짜 자동 계산
-     - 기준: 조르테(rushhj) 2026-12-04 (금) 09:01 확인
+     - 기준: 조르테(rushhj) 2026-12-04 (금) 09:17 확인 (할일 2건 추가 반영)
      - 페이지를 열 때마다 브라우저 현재 시각(Asia/Seoul)으로 다시 계산해요
      - 일정이 바뀌면 아래 EVENTS / TODOS / BALANCES만 고치면 됩니다
      ========================================================= */
@@ -1001,6 +1009,8 @@ https://open.kakao.com/o/pIGNVlYi</p>
   ];
 
   var TODOS = [
+    { name: "김태연님 전화하기", done: false, pct: 20, due: "2026-12-04" },
+    { name: "김태연님 지인 84보신분 전화하기", done: false, pct: 20, due: "2026-12-04" },
     { name: "봉산풍경채매물체크", done: false, pct: 35 },
     { name: "수등리안계약서우편", done: true, pct: 100 },
     { name: "월계동 대우 계약서", done: true, pct: 100 },
@@ -1235,7 +1245,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
     var doneTodos = TODOS.filter(function(t){ return t.done; }).length;
     setText("deskTodoCount", "할일과 메모 · " + TODOS.length + "건");
     setHTML("deskTodoList", TODOS.map(function(t){
-      return '<li class="' + (t.done ? "ok" : "now") + '">' + escapeHTML(t.name) + ' — ' + (t.done ? "완료" : "진행 중") + '</li>';
+      return '<li class="' + (t.done ? "ok" : "now") + '">' + escapeHTML(t.name) + ' — ' + (t.done ? "완료" : "진행 중") + (t.due ? ' · ' + fmtTight(t.due) : '') + '</li>';
     }).join(""));
     setText("deskTodoPct", doneTodos + " / " + TODOS.length);
     var pct = TODOS.length ? Math.round(doneTodos / TODOS.length * 100) : 0;
