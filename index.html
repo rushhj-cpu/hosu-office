@@ -750,7 +750,7 @@
       <div class="card">
         <div class="prop-filter" id="propertyFilter" role="group" aria-label="작업실 · 구역 선택"></div>
         <div class="prop-groups" id="propertyList"></div>
-        <div class="prop-foot" id="propertyFoot">금액 단위는 만원이에요. 광주 5개 구역(광산구·동구·서구·남구·북구)으로 나눠 두었고, 공개 페이지에는 연락처 가운데 4자리만 남기고 가려서 표시합니다.</div>
+        <div class="prop-foot" id="propertyFoot">금액 단위는 만원이에요. 광주 5개 구역(광산구·동구·서구·남구·북구)으로 나눠 두었고, 공개 페이지에는 성함·동·호수를 가리고 연락처도 가운데 4자리만 남깁니다.</div>
       </div>
     </section>
 
@@ -767,7 +767,7 @@
       <div class="card">
         <div class="prop-filter" id="statusPropertyFilter" role="group" aria-label="현황 · 구역 선택"></div>
         <ul class="plist" id="statusPropertyList"></ul>
-        <div class="next-line" style="margin-top:12px">금액 단위는 만원 · 연락처는 가운데 4자리를 가려 두었습니다.</div>
+        <div class="next-line" style="margin-top:12px">금액 단위는 만원 · 성함·동·호수와 연락처 가운데 4자리를 가려 두었습니다.</div>
       </div>
 
       <div class="section-title"><h3>일정 흐름</h3><span id="flowRange">12.04 → 12.24</span></div>
@@ -1494,7 +1494,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
         sections: districtBuckets().map(function(b){
           return { name: b.name, count: b.items.length, items: b.items.map(function(p){ return propLine(p); }) };
         }).concat([{ name: "할일과 메모", count: TODOS.length, items: TODOS.map(function(t){ return t.name + " — " + (t.done ? "완료" : "진행 중"); }) }]),
-        note: "금액 단위는 만원이에요. 연락처는 가운데 4자리를 가려 두었고, 전체 연락처는 내부 장부에 보관합니다."
+        note: "금액 단위는 만원이에요. 성함·동·호수는 가리고 연락처도 가운데 4자리만 남겼으며, 전체 정보는 내부 장부에 보관합니다."
       },
       promo: {
         kicker: "홍보 · 오픈채팅",
