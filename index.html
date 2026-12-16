@@ -587,7 +587,7 @@
             <ul class="tl" id="todayList">
               <li><span class="time">14:30</span><span class="what">지게차시험</span></li>
             </ul>
-            <div class="next-line" id="nextLine">다음 일정 · <b>12/24(목) 위파크 잔금</b></div>
+            <div class="next-line" id="nextLine">다음 일정 · <b>12/22(화) 16:00 지게차시험</b></div>
           </div>
 
           <div class="card">
@@ -613,7 +613,7 @@
               </button></li>
               <li><button class="row" type="button" data-part="schedule">
                 <span class="ic plum">일</span>
-                <span class="txt"><b>일정관리</b><span id="rowScheduleSub">12/16 지게차시험 · 12/24 위파크 잔금</span></span>
+                <span class="txt"><b>일정관리</b><span id="rowScheduleSub">12/16 지게차시험 · 12/22 지게차시험</span></span>
                 <span class="st wait">대기</span>
               </button></li>
               <li><button class="row" type="button" data-part="promo">
@@ -734,11 +734,12 @@
         <div class="card desk">
           <div class="desk-top">
             <div class="desk-av plum">일</div>
-            <div class="desk-name"><b>일정관리 데스크</b><span id="deskScheduleCount">다가오는 일정 3건</span></div>
+            <div class="desk-name"><b>일정관리 데스크</b><span id="deskScheduleCount">다가오는 일정 4건</span></div>
             <span class="tag gray" style="margin-left:auto">대기</span>
           </div>
           <ul id="deskScheduleList">
             <li class="now">12/16(수) 14:30 지게차시험</li>
+            <li>12/22(화) 16:00 지게차시험</li>
             <li>12/24(목) 위파크 잔금</li>
             <li>1/15(금) 판교힐 잔금일</li>
           </ul>
@@ -771,9 +772,9 @@
     <!-- ================= 현황 ================= -->
     <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" hidden>
       <div class="kpis">
-        <div class="kpi"><em id="kpiMonthLabel">12월 일정</em><b id="kpiMonth">28<small>건</small></b></div>
+        <div class="kpi"><em id="kpiMonthLabel">12월 일정</em><b id="kpiMonth">29<small>건</small></b></div>
         <div class="kpi"><em>할일 완료</em><b id="kpiTodo">3<small>/ 13건</small></b></div>
-        <div class="kpi"><em>다가오는 일정</em><b id="kpiUpcoming">3<small>건</small></b></div>
+        <div class="kpi"><em>다가오는 일정</em><b id="kpiUpcoming">4<small>건</small></b></div>
         <div class="kpi"><em>아침 브리핑</em><b>09:10<small>매일</small></b></div>
       </div>
 
@@ -790,11 +791,12 @@
           <div class="card-head"><h3>이번 주 · 다음 주</h3><span class="tag gray" id="weekTag">12.14 ~ 12.27</span></div>
           <ul class="timeline" id="weekList">
             <li class="hot"><div class="when">12/16 (수)</div><div class="what">14:30 지게차시험</div></li>
+            <li><div class="when">12/22 (화)</div><div class="what">16:00 지게차시험</div></li>
             <li><div class="when">12/24 (목)</div><div class="what">위파크 잔금</div></li>
           </ul>
         </div>
         <div class="card">
-          <div class="card-head"><h3>12월</h3><span class="tag gray" id="decTag">28건</span></div>
+          <div class="card-head"><h3>12월</h3><span class="tag gray" id="decTag">29건</span></div>
           <ul class="timeline" id="decList">
             <li><div class="when">12/02 (수)</div><div class="what">모아미래도****호 체크</div></li>
             <li><div class="when">12/02 (수)</div><div class="what">17:40 무자 미팅</div></li>
@@ -822,6 +824,7 @@
             <li class="is-dim"><div class="when">12/13 (일)</div><div class="what">풍경채 경품추첨</div></li>
             <li class="is-dim"><div class="when">12/15 (화)</div><div class="what">디오빌잔금</div></li>
             <li class="hot"><div class="when">12/16 (수)</div><div class="what">14:30 지게차시험</div></li>
+            <li><div class="when">12/22 (화)</div><div class="what">16:00 지게차시험</div></li>
             <li class="hot"><div class="when">12/24 (목)</div><div class="what">위파크 잔금 <small>D-8</small></div></li>
             <li class="is-dim"><div class="when">12/25 (금)</div><div class="what">크리스마스 (휴일) <small>휴일</small></div></li>
           </ul>
@@ -988,7 +991,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
 
   /* =========================================================
      일정 데이터 · 날짜 자동 계산
-     - 기준: 조르테(rushhj) 2026-12-16 (수) 09:00 확인 (12/16 14:30 지게차시험, 12/24 위파크 잔금, 12/25 크리스마스, 2027-01-15 판교힐 잔금일 / 할일과 메모 13건·완료 3건 그대로, 12/15 디오빌잔금은 지난 일정, 새로 추가·변경된 일정 없음)
+     - 기준: 조르테(rushhj) 2026-12-16 (수) 20:30 추가 확인 (12/16 14:30 지게차시험은 그대로, 12/22 16:00~17:00 지게차시험 새로 등록·추가, 12/24 위파크 잔금, 12/25 크리스마스, 2027-01-15 판교힐 잔금일 / 할일과 메모 13건·완료 3건 그대로)
      - 페이지를 열 때마다 브라우저 현재 시각(Asia/Seoul)으로 다시 계산해요
      - 일정이 바뀌면 아래 EVENTS / TODOS / BALANCES만 고치면 됩니다
      ========================================================= */
@@ -1048,6 +1051,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
     { d: "2026-12-13", t: "", title: "풍경채 경품추첨" },
     { d: "2026-12-15", t: "", title: "디오빌잔금" },
     { d: "2026-12-16", t: "14:30", title: "지게차시험" },
+    { d: "2026-12-22", t: "16:00", title: "지게차시험" },
     { d: "2026-12-24", t: "", title: "위파크 잔금", milestone: true },
     { d: "2026-12-25", t: "", title: "크리스마스 (휴일)", kind: "holiday" },
     { d: "2027-01-15", t: "", title: "판교힐 잔금일" }
