@@ -587,7 +587,7 @@
             <ul class="tl" id="todayList">
               <li class="empty">오늘은 등록된 일정이 없어요</li>
             </ul>
-            <div class="next-line" id="nextLine">가장 가까운 다음 일정 · <b>1/15(금) 판교힐 잔금일</b></div>
+            <div class="next-line" id="nextLine">가장 가까운 다음 일정 · <b>12/28(월) 13:00 모아미래도에듀파크 미팅 (최*임님)</b></div>
           </div>
 
           <div class="card">
@@ -613,7 +613,7 @@
               </button></li>
               <li><button class="row" type="button" data-part="schedule">
                 <span class="ic plum">일</span>
-                <span class="txt"><b>일정관리</b><span id="rowScheduleSub">1/15 판교힐 잔금일</span></span>
+                <span class="txt"><b>일정관리</b><span id="rowScheduleSub">12/28 모아미래도에듀파크 미팅 (최*임님) · 1/15 판교힐 잔금일</span></span>
                 <span class="st wait">대기</span>
               </button></li>
               <li><button class="row" type="button" data-part="promo">
@@ -734,11 +734,12 @@
         <div class="card desk">
           <div class="desk-top">
             <div class="desk-av plum">일</div>
-            <div class="desk-name"><b>일정관리 데스크</b><span id="deskScheduleCount">다가오는 일정 1건</span></div>
+            <div class="desk-name"><b>일정관리 데스크</b><span id="deskScheduleCount">다가오는 일정 2건</span></div>
             <span class="tag gray" style="margin-left:auto">대기</span>
           </div>
           <ul id="deskScheduleList">
-            <li class="now">1/15(금) 판교힐 잔금일</li>
+            <li class="now">12/28(월) 13:00 모아미래도에듀파크 미팅 (최*임님)</li>
+            <li>1/15(금) 판교힐 잔금일</li>
           </ul>
           <div class="foot">지난 일정과 잔금은 계약실 탭에서 볼 수 있어요</div>
         </div>
@@ -769,9 +770,9 @@
     <!-- ================= 현황 ================= -->
     <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status" hidden>
       <div class="kpis">
-        <div class="kpi"><em id="kpiMonthLabel">12월 일정</em><b id="kpiMonth">37<small>건</small></b></div>
+        <div class="kpi"><em id="kpiMonthLabel">12월 일정</em><b id="kpiMonth">38<small>건</small></b></div>
         <div class="kpi"><em>할일 완료</em><b id="kpiTodo">3<small>/ 13건</small></b></div>
-        <div class="kpi"><em>다가오는 일정</em><b id="kpiUpcoming">1<small>건</small></b></div>
+        <div class="kpi"><em>다가오는 일정</em><b id="kpiUpcoming">2<small>건</small></b></div>
         <div class="kpi"><em>아침 브리핑</em><b>09:10<small>매일</small></b></div>
       </div>
 
@@ -782,16 +783,16 @@
         <div class="next-line" style="margin-top:12px">금액 단위는 만원 · 성함·동·호수와 연락처 가운데 4자리를 가려 두었습니다.</div>
       </div>
 
-      <div class="section-title"><h3>일정 흐름</h3><span id="flowRange">1.15 → 12.24</span></div>
+      <div class="section-title"><h3>일정 흐름</h3><span id="flowRange">12.28 → 12.24</span></div>
       <div class="grid-2">
         <div class="card">
           <div class="card-head"><h3>이번 주 · 다음 주</h3><span class="tag gray" id="weekTag">12.21 ~ 1.03</span></div>
           <ul class="timeline" id="weekList">
-            <li><div class="what">이 기간에는 등록된 일정이 없어요</div></li>
+            <li><div class="when">12/28 (월)</div><div class="what">13:00 모아미래도에듀파크 미팅 (최*임님)</div></li>
           </ul>
         </div>
         <div class="card">
-          <div class="card-head"><h3>12월</h3><span class="tag gray" id="decTag">37건</span></div>
+          <div class="card-head"><h3>12월</h3><span class="tag gray" id="decTag">38건</span></div>
           <ul class="timeline" id="decList">
             <li><div class="when">12/02 (수)</div><div class="what">모아미래도****호 체크</div></li>
             <li><div class="when">12/02 (수)</div><div class="what">17:40 무자 미팅</div></li>
@@ -830,6 +831,7 @@
             <li class="is-dim"><div class="when">12/24 (목)</div><div class="what">스타벅스 데일리 플래너 수령 (광주상무중앙로점)</div></li>
             <li class="hot"><div class="when">12/24 (목)</div><div class="what">13:00 위파크 잔금 <small>D+3</small></div></li>
             <li class="is-dim"><div class="when">12/25 (금)</div><div class="what">크리스마스 (휴일) <small>휴일</small></div></li>
+            <li><div class="when">12/28 (월)</div><div class="what">13:00 모아미래도에듀파크 미팅 (최*임님)</div></li>
           </ul>
           <div class="next-line" style="margin-top:14px">잔금 전에 등기부등본·건축물대장 변동 확인을 챙기면 좋아요.</div>
         </div>
@@ -995,6 +997,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
   /* =========================================================
      일정 데이터 · 날짜 자동 계산
      - 기준: 조르테(rushhj) 2026-12-27 (일) 09:05 확인 (12/27 일·12/28~31 일정 없음, 12/25 크리스마스는 지난 휴일, 12/24 13:00 위파크 잔금·종일 스타벅스 데일리 플래너 수령 (광주상무중앙로점), 2027-01-15 판교힐 잔금일 / 할일과 메모 13건·완료 3건 그대로, 07:32 스캔 대비 변동 없음)
+     - 2026-12-27 12:00 유하진님 전달: 12/28(월) 13:00 모아미래도에듀파크 미팅 (최*임님 · 원문 성함·연락처·호수는 공개 페이지에 넣지 않음) 추가
      - 페이지를 열 때마다 브라우저 현재 시각(Asia/Seoul)으로 다시 계산해요
      - 일정이 바뀌면 아래 EVENTS / TODOS / BALANCES만 고치면 됩니다
      ========================================================= */
@@ -1065,6 +1068,7 @@ https://open.kakao.com/o/pIGNVlYi</p>
     { d: "2026-12-24", t: "13:00", title: "위파크 잔금", milestone: true },
     { d: "2026-12-24", t: "", title: "스타벅스 데일리 플래너 수령 (광주상무중앙로점)" },
     { d: "2026-12-25", t: "", title: "크리스마스 (휴일)", kind: "holiday" },
+    { d: "2026-12-28", t: "13:00", title: "모아미래도에듀파크 미팅 (최*임님)" },
     { d: "2027-01-15", t: "", title: "판교힐 잔금일" }
   ];
 
